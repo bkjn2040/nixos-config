@@ -15,6 +15,7 @@
 
     ../../modules/roles/audio-workstation.nix
     ../../modules/roles/aarch64-emulator.nix
+    ../../modules/roles/service-manager.nix
 
     ../../modules/features/fcitx5
     ../../modules/features/localisation/korean-fonts
