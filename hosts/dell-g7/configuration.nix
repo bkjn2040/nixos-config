@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, inputs, lib, ... }:
 
 {
   imports = [
@@ -25,9 +25,15 @@
 
   networking.hostName = "dell-g7"; # Define your hostname.
 
+  sops.secrets.hermes-env = {
+    sopsFile = ../../secrets/dell-g7.yaml;
+    restartUnits = [ "hermes-agent.service" ];
+  };
+
   services.hermes-agent = {
     enable = true;
     addToSystemPackages = true;
+    environmentFiles = [ config.sops.secrets.hermes-env.path ];
     settings = {
       auth.codex_login_flow = "device_code";
       model = {
@@ -38,6 +44,7 @@
         enabled = true;
         host = "127.0.0.1";
         port = 9120;
+        public_url = "https://dell-g7.tail12edd6.ts.net";
       };
     };
   };
@@ -45,6 +52,29 @@
   systemd.services.hermes-agent.restartTriggers = [
     (builtins.toJSON config.services.hermes-agent.settings.webapp)
   ];
+
+  systemd.services.hermes-webapp-serve =
+    let
+      tailscale = lib.getExe config.services.tailscale.package;
+      webapp = config.services.hermes-agent.settings.webapp;
+      serve = "${tailscale} serve --bg --yes --https=443";
+    in
+    {
+      description = "Serve the Hermes Webapp on Tailscale";
+      wantedBy = [ "multi-user.target" ];
+      wants = [ "tailscaled.service" ];
+      after = [ "tailscaled.service" "hermes-agent.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStartPre = "${tailscale} wait --timeout=10s";
+        ExecStart = "${serve} http://${webapp.host}:${toString webapp.port}";
+        ExecStop = "${serve} off";
+        TimeoutStartSec = "30s";
+        Restart = "on-failure";
+        RestartSec = "15s";
+      };
+    };
 
   services.logind.settings.Login = {
     HandleLidSwitch = "ignore";
