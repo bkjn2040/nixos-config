@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 
 {
   imports = [
@@ -34,8 +34,17 @@
         provider = "openai-codex";
         default = "gpt-6.2-sol";
       };
+      webapp = {
+        enabled = true;
+        host = "127.0.0.1";
+        port = 9120;
+      };
     };
   };
+
+  systemd.services.hermes-agent.restartTriggers = [
+    (builtins.toJSON config.services.hermes-agent.settings.webapp)
+  ];
 
   services.logind.settings.Login = {
     HandleLidSwitch = "ignore";
