@@ -25,10 +25,7 @@
 
   networking.hostName = "dell-g7"; # Define your hostname.
 
-  sops.secrets.hermes-env = {
-    sopsFile = ../../secrets/dell-g7.yaml;
-    restartUnits = [ "hermes-agent.service" ];
-  };
+  sops.secrets.hermes-env.sopsFile = ../../secrets/dell-g7.yaml;
 
   services.hermes-agent = {
     enable = true;
@@ -51,6 +48,7 @@
 
   systemd.services.hermes-agent.restartTriggers = [
     (builtins.toJSON config.services.hermes-agent.settings.webapp)
+    config.sops.secrets.hermes-env.sopsFile
   ];
 
   systemd.services.hermes-webapp-serve =
