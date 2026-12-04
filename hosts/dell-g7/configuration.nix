@@ -1,4 +1,4 @@
-{ config, inputs, lib, ... }:
+{ config, inputs, lib, pkgs ... }:
 
 {
   imports = [
@@ -27,6 +27,13 @@
 
   sops.secrets.hermes-env.sopsFile = ../../secrets/dell-g7.yaml;
 
+  sops.secrets.hermes-github-app = {
+    sopsFile = ../../secrets/dell-g7-hermes-github-app.sops.json;
+    format = "binary";
+    owner = "hermes";
+    mode = "0400";
+  };
+
   services.hermes-agent = {
     enable = true;
     addToSystemPackages = true;
@@ -44,6 +51,7 @@
         public_url = "https://dell-g7.tail12edd6.ts.net";
       };
     };
+    extraPackages = [ pkgs.gh ];
   };
 
   systemd.services.hermes-agent.restartTriggers = [
