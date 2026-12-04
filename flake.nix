@@ -30,6 +30,8 @@
       url = "github:odysseus-dev/odysseus/main";
       flake = false;
     };
+
+    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
   outputs =
