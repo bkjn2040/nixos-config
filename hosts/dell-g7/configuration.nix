@@ -1,4 +1,10 @@
-{ config, inputs, lib, pkgs ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -69,7 +75,10 @@
       description = "Serve the Hermes Webapp on Tailscale";
       wantedBy = [ "multi-user.target" ];
       wants = [ "tailscaled.service" ];
-      after = [ "tailscaled.service" "hermes-agent.service" ];
+      after = [
+        "tailscaled.service"
+        "hermes-agent.service"
+      ];
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
