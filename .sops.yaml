@@ -1,0 +1,5 @@
+creation_rules:
+  - path_regex: ^secrets/workstation\.yaml$
+    age: >-
+      age1njrla2pyk9u96nnu3vuytnedgk4zpgl20jceex6qunjkecyl992s3d2mx8,
+      age1xgymlyfc60n66a7406rxyqh5eagxmcs5a65u2eu0urmlrwjwlpsspt0kzy

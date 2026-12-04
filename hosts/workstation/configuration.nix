@@ -29,6 +29,8 @@
 
   services.odysseus.enable = true;
 
+  sops.defaultSopsFile = ../../secrets/workstation.yaml;
+
   networking.hostName = "nixos";
 
   # DO NOT CHANGE

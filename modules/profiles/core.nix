@@ -3,6 +3,7 @@
 {
   imports = [
     ../features/system/time
+    ../features/system/sops.nix
 
     ../features/programs/neovim
     ../features/programs/git.nix
