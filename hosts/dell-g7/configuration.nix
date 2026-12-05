@@ -57,7 +57,13 @@
         public_url = "https://dell-g7.tail12edd6.ts.net";
       };
     };
-    extraPackages = [ pkgs.gh ];
+    extraPackages = [
+      pkgs.gh
+      (import ./hermes-github.nix {
+        inherit pkgs;
+        keyPath = config.sops.secrets.hermes-github-app.path;
+      })
+    ];
   };
 
   systemd.services.hermes-agent.restartTriggers = [
