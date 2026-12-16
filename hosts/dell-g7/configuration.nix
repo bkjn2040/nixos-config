@@ -50,6 +50,12 @@
         provider = "openai-codex";
         default = "gpt-6.2-sol";
       };
+      fallback_providers = [
+        {
+          provider = "gemini";
+          model = "gemini-3.5-flash-lite";
+        }
+      ];
       webapp = {
         enabled = true;
         host = "127.0.0.1";
