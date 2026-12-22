@@ -16,6 +16,7 @@
   ];
 
   networking.hostName = "thinkpad";
+  services.upower.enable = true;
 
   # DO NOT CHANGE
   system.stateVersion = "25.05";
