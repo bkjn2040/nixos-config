@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -17,6 +17,9 @@
 
   networking.hostName = "thinkpad";
   services.upower.enable = true;
+
+  programs.zsh.enable = true;
+  users.users.jun2040.shell = pkgs.zsh;
 
   # DO NOT CHANGE
   system.stateVersion = "25.05";
