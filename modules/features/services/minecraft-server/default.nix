@@ -25,8 +25,10 @@
         max-players = 20;
         motd = "2026 AAA Server";
         online-mode = true;
-        white-list = false;
+        white-list = true;
       };
+
+      whitelist = import ./whitelist.nix;
     };
 
     servers.speedrun = {
@@ -46,8 +48,10 @@
         max-players = 20;
         motd = "2027 New Year Speedrun";
         online-mode = true;
-        white-list = false;
+        white-list = true;
       };
+
+      whitelist = import ./whitelist.nix;
     };
   };
 }
