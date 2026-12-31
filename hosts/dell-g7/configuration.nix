@@ -6,6 +6,22 @@
   ...
 }:
 
+let
+  hermesWithGoogle = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+    extraDependencyGroups = [ "google" ];
+  };
+  googleWorkspaceScripts = builtins.path {
+    name = "hermes-google-workspace-scripts";
+    path = inputs.hermes-agent + "/skills/productivity/google-workspace/scripts";
+  };
+  hermesPython = "${hermesWithGoogle.hermesVenv}/bin/python3";
+  hermesGoogleDocs = pkgs.writeShellScriptBin "hermes-google-docs" ''
+    exec ${hermesPython} ${googleWorkspaceScripts}/google_api.py docs "$@"
+  '';
+  hermesGoogleDocsAuth = pkgs.writeShellScriptBin "hermes-google-docs-auth" ''
+    exec ${hermesPython} ${./hermes-google-docs-auth.py} ${googleWorkspaceScripts} "$@"
+  '';
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -42,8 +58,10 @@
 
   services.hermes-agent = {
     enable = true;
+    package = hermesWithGoogle;
     addToSystemPackages = true;
     environmentFiles = [ config.sops.secrets.hermes-env.path ];
+    hermesHomeFiles."skills/productivity/google-docs/SKILL.md" = ./hermes-google-docs-skill.md;
     settings = {
       auth.codex_login_flow = "device_code";
       model = {
@@ -65,6 +83,8 @@
     };
     extraPackages = [
       pkgs.gh
+      hermesGoogleDocs
+      hermesGoogleDocsAuth
       (import ./hermes-github.nix {
         inherit pkgs;
         keyPath = config.sops.secrets.hermes-github-app.path;
